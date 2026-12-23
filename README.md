@@ -4,6 +4,8 @@ Replay a basketball game one play at a time, answer a question about what happen
 the exact play that settled it. The finished game becomes a short recap in which every number
 points to its source.
 
+**[Try the replay](https://gameday-replay.streamlit.app)** · [What was checked](docs/validation.md) · [API](docs/api.md)
+
 > **Synthetic example · no historical result.** The games in this repository are original and
 > fictional. They run through the same pipeline that was tested privately on seven real WNBA
 > seasons.
