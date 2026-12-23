@@ -1,0 +1,64 @@
+# --- Secrets and local settings -------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets*
+credentials*
+
+# --- Private research data, audit evidence and snapshots ---------------------
+# Raw seasons, locks, rights records, profiles, audit logs and full snapshots
+# never enter Git, even when small.
+data/private/
+*.parquet
+*.csv
+*.rds
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+!data/demo.sqlite
+
+# --- Private plans, handoff and progress state -----------------------------
+BLUEPRINT.md
+*BLUEPRINT*.md
+PROJECT_STATE.md
+BATCH*_HANDOFF.md
+private/
+handoff/
+*.private.md
+
+# --- Models and local reports ----------------------------------------------
+models/
+*.pkl
+*.pickle
+*.joblib
+reports/
+*.log
+
+# --- Python, tooling and caches --------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# --- Delivery archives and staging ------------------------------------------
+*.zip
+staging/
+
+# --- Operating system and editors -------------------------------------------
+.DS_Store
+.AppleDouble
+._*
+.idea/
+.vscode/
+*.swp

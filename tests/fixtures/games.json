@@ -1,0 +1,502 @@
+{
+  "format": 1,
+  "notice": "Original fictional teams, games and results written for GameDay. No historical result.",
+  "league": "DEMO",
+  "season": 2025,
+  "row_format": "clock side kind [points] [key=] [order=] [alt=]; side is H, A or -",
+  "teams": {
+    "syn-h": ["Harbor", "HBR"],
+    "syn-a": ["Ridge", "RDG"],
+    "syn-l": ["Lantern", "LTN"],
+    "syn-s": ["Summit", "SMT"],
+    "syn-c": ["Canyon", "CYN"],
+    "syn-m": ["Meadow", "MDW"]
+  },
+  "schedule": [
+    ["syn-p01", "2025-06-20T23:00:00Z", "syn-a", "syn-m", [22, 18, 21, 19], [17, 20, 18, 19]],
+    ["syn-p02", "2025-06-21T23:30:00Z", "syn-h", "syn-c", [18, 17, 20, 19], [21, 19, 18, 21]],
+    ["syn-p03", "2025-06-22T20:00:00Z", "syn-s", "syn-l", [20, 21, 17, 20], [16, 18, 19, 17]],
+    ["syn-p04", "2025-06-24T23:00:00Z", "syn-m", "syn-h", [19, 18, 20, 18], [22, 20, 19, 21]],
+    ["syn-p05", "2025-06-25T23:30:00Z", "syn-c", "syn-a", [21, 17, 22, 19], [18, 19, 16, 19]],
+    ["syn-p06", "2025-06-27T23:00:00Z", "syn-h", "syn-s", [23, 19, 18, 20], [17, 18, 19, 17]],
+    ["syn-p07", "2025-06-28T23:00:00Z", "syn-a", "syn-l", [19, 20, 17, 19], [20, 18, 21, 21]],
+    ["syn-p08", "2025-06-30T23:30:00Z", "syn-l", "syn-m", [24, 20, 22, 19], [18, 17, 20, 17]],
+    ["syn-p09", "2025-07-01T23:00:00Z", "syn-s", "syn-c", [22, 20, 19, 22], [20, 21, 18, 20]],
+    ["syn-p10", "2025-07-02T23:00:00Z", "syn-l", "syn-h", [21, 19, 20, 21], [20, 18, 19, 19]],
+    ["syn-p11", "2025-07-03T23:30:00Z", "syn-s", "syn-a", [18, 21, 19, 19], [22, 20, 23, 19]],
+    ["syn-p12", "2025-07-05T20:00:00Z", "syn-l", "syn-s", [19, 20, 18, 20], [20, 17, 19, 18]],
+    ["syn-p13", "2025-07-06T23:00:00Z", "syn-h", "syn-m", [21, 20, 22, 20], [19, 18, 17, 21]],
+    ["syn-p14", "2025-07-08T23:00:00Z", "syn-a", "syn-c", [17, 19, 20, 18], [21, 20, 18, 21]]
+  ],
+  "games": [
+    {
+      "id": "syn-1",
+      "tip_utc": "2025-07-12T20:00:00Z",
+      "home": "syn-h",
+      "away": "syn-a",
+      "home_periods": [20, 19, 21, 18],
+      "away_periods": [18, 20, 17, 19],
+      "plays": {
+        "1": [
+          "10:00 H OTHER", "9:38 A SCORE 2", "9:15 H SCORE 2", "8:58 A MISS", "8:56 A REBOUND",
+          "8:50 A SCORE 3", "8:32 H SCORE 2", "8:20 H FOUL", "8:20 H SUB", "8:10 A SCORE 3",
+          "7:52 H MISS", "7:50 A REBOUND", "7:41 A TURNOVER", "7:24 H SCORE 2", "7:05 A TURNOVER",
+          "6:48 H SCORE 2", "6:22 A TURNOVER", "6:00 H SCORE 2", "5:52 A MISS", "5:49 A REBOUND",
+          "5:41 A SCORE 2", "5:21 H SCORE 2", "5:21 A FOUL", "5:21 H MISS", "5:20 A REBOUND",
+          "5:07 A TURNOVER", "5:07 A SUB", "4:47 H SCORE 2", "4:23 A TURNOVER", "4:23 A TIMEOUT",
+          "4:09 H TURNOVER", "4:09 H SUB", "4:09 H SUB", "4:09 H SUB", "4:09 H SUB", "3:52 A MISS",
+          "3:51 H REBOUND", "3:38 A FOUL", "3:38 H SUB", "3:38 H SUB", "3:38 H SCORE 1",
+          "3:38 H SCORE 1", "3:20 A MISS", "3:17 H REBOUND", "2:58 H TURNOVER", "2:58 H SUB",
+          "2:58 H SUB", "2:58 H SUB", "2:58 H SUB", "2:58 H SUB", "2:36 A SCORE 2", "2:22 A FOUL",
+          "2:22 H SUB", "2:22 H SUB", "2:22 H SUB", "2:22 A SUB", "2:22 H SUB", "2:22 A SUB",
+          "2:22 H SCORE 1", "2:22 H SUB", "2:22 H SCORE 1", "2:09 A SCORE 2", "1:55 H MISS",
+          "1:54 H REBOUND", "1:41 A FOUL", "1:41 H SUB", "1:41 H SUB", "1:41 H SUB",
+          "1:41 H SCORE 1", "1:41 H SUB", "1:41 A SUB", "1:41 A SUB", "1:41 H SCORE 1",
+          "1:28 A MISS", "1:26 H REBOUND", "1:08 H MISS", "1:07 A REBOUND", "0:52.7 A SCORE 2",
+          "0:35.7 H TURNOVER", "0:35.7 H TIMEOUT", "0:35.7 A SUB", "0:21.8 A SCORE 2",
+          "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "9:44 A MISS", "9:42 H REBOUND", "9:30 H SCORE 3", "9:06 A MISS", "9:04 H REBOUND",
+          "8:54 H SCORE 2", "8:37 A TURNOVER", "8:18 H MISS", "8:17 A REBOUND", "8:01 A SCORE 2",
+          "7:47 H MISS", "7:46 A REBOUND", "7:22 A MISS", "7:20 H REBOUND", "6:58 H TURNOVER",
+          "6:58 H SUB", "6:58 A SUB", "6:58 A SUB", "6:45 A SCORE 2", "6:45 H FOUL", "6:45 H SUB",
+          "6:45 A SCORE 1", "6:23 H MISS", "6:20 A REBOUND", "6:00 A SCORE 2", "5:50 H SCORE 2",
+          "5:50 A FOUL", "5:50 A SUB", "5:50 A SUB", "5:50 H TIMEOUT", "5:50 H SUB", "5:50 H SUB",
+          "5:50 A SUB", "5:50 H SUB", "5:50 A SUB", "5:50 H SCORE 1", "5:29 A SCORE 2",
+          "5:13 H MISS", "5:11 H REBOUND", "5:01 H SCORE 2", "4:41 A SCORE 2", "4:23 H SCORE 2",
+          "4:04 A SCORE 2", "3:54 A FOUL", "3:54 H SUB", "3:54 H SUB", "3:54 A SUB", "3:54 H SUB",
+          "3:54 A SUB", "3:54 H SUB", "3:54 H SCORE 1", "3:54 H SUB", "3:54 A SUB", "3:54 H SUB",
+          "3:54 H SCORE 1", "3:41 A MISS", "3:38 H REBOUND", "3:17 H MISS", "3:16 A REBOUND",
+          "2:57 A MISS", "2:55 H REBOUND", "2:43 H TURNOVER", "2:43 H SUB", "2:43 H TIMEOUT",
+          "2:43 H SUB", "2:43 H SUB", "2:43 A SUB", "2:43 H SUB", "2:24 A SCORE 2", "2:00 A FOUL",
+          "2:00 A SUB", "2:00 H SUB", "2:00 A SUB", "2:00 H SUB", "2:00 H SUB", "2:00 H SCORE 1",
+          "2:00 H SCORE 1", "1:48 A SCORE 2", "1:26 H MISS", "1:24 A REBOUND", "1:10 H FOUL",
+          "1:10 A SUB", "1:10 A SCORE 1", "1:10 A MISS", "1:08 H REBOUND", "0:45.7 A FOUL",
+          "0:45.7 A SUB", "0:45.7 A SUB", "0:45.7 H SUB", "0:45.7 A SUB", "0:45.7 H SCORE 1",
+          "0:45.7 H SUB", "0:45.7 A SUB", "0:45.7 H SUB", "0:45.7 A SUB", "0:45.7 H SUB",
+          "0:45.7 H MISS", "0:43.7 A REBOUND", "0:27.2 A SCORE 2", "0:12.8 H SCORE 2",
+          "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "9:43 H MISS", "9:40 A REBOUND", "9:19 A MISS", "9:16 A REBOUND", "8:59 A SCORE 2",
+          "8:40 H MISS", "8:37 A REBOUND", "8:18 A SCORE 2", "8:08 H SCORE 2", "7:52 H FOUL",
+          "7:52 A SCORE 1", "7:52 A SUB", "7:52 H SUB", "7:52 A SCORE 1", "7:38 H TURNOVER",
+          "7:38 H SUB", "7:38 A SUB", "7:38 H SUB", "7:38 H TIMEOUT", "7:38 H SUB", "7:26 H FOUL",
+          "7:26 A TIMEOUT", "7:26 H SUB", "7:26 H SUB", "7:26 A MISS", "7:26 A SCORE 1",
+          "7:06 H MISS", "7:04 A REBOUND", "6:42 A SCORE 2", "6:25 H SCORE 3", "6:12 A MISS",
+          "6:10 H REBOUND", "5:58 H MISS", "5:56 A REBOUND", "5:47 A TURNOVER", "5:35 H SCORE 2",
+          "5:21 A MISS", "5:19 H REBOUND", "5:10 H TURNOVER", "4:57 A MISS", "4:55 H REBOUND",
+          "4:44 H SCORE 3", "4:32 A SCORE 2", "4:09 A FOUL", "4:09 H SUB", "4:09 A SUB",
+          "4:09 A SUB", "4:09 H SUB", "4:09 H SUB", "4:09 H SUB", "4:09 A TIMEOUT",
+          "4:09 H TIMEOUT", "4:09 H SUB", "4:09 H SUB", "4:09 A SUB", "4:09 H SUB", "4:09 H SUB",
+          "4:09 H SCORE 1", "4:09 A SUB", "4:09 H SUB", "4:09 A SUB", "4:09 H MISS",
+          "4:07 H REBOUND", "3:51 H SCORE 2", "3:51 A FOUL", "3:51 H SCORE 1", "3:35 H FOUL",
+          "3:35 A SCORE 1", "3:35 A MISS", "3:33 A REBOUND", "3:15 A MISS", "3:12 H REBOUND",
+          "2:57 A FOUL", "2:57 H SUB", "2:57 A SUB", "2:57 A SUB", "2:57 A SUB", "2:57 H SUB",
+          "2:57 A SUB", "2:57 H MISS", "2:57 H MISS", "2:55 A REBOUND", "2:32 A SCORE 2",
+          "2:19 H SCORE 2", "1:57 A MISS", "1:55 H REBOUND", "1:42 H SCORE 2", "1:42 A FOUL",
+          "1:42 H MISS", "1:41 A REBOUND", "1:23 H FOUL", "1:23 A SCORE 1", "1:23 A MISS",
+          "1:21 H REBOUND", "1:08 H SCORE 2", "1:08 A FOUL", "1:08 A SUB", "1:08 A SUB",
+          "1:08 H SCORE 1", "0:49.6 A TURNOVER", "0:33.8 H MISS", "0:30.8 A REBOUND",
+          "0:21.3 A SCORE 2", "0:1.4 H MISS", "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "9:36 H FOUL", "9:36 H SUB", "9:36 H SUB", "9:36 H SUB", "9:36 A SCORE 1", "9:36 A MISS",
+          "9:35 H REBOUND", "9:12 H MISS", "9:11 A REBOUND", "8:58 H FOUL", "8:58 A SUB",
+          "8:58 H SUB", "8:58 A SUB", "8:58 H SUB", "8:58 H SUB", "8:58 A SCORE 1", "8:58 H SUB",
+          "8:58 A SUB", "8:58 H SUB", "8:58 H SUB", "8:58 H SUB", "8:58 H SUB", "8:58 A SUB",
+          "8:58 H SUB", "8:58 H SUB", "8:58 A SCORE 1", "8:45 H SCORE 2", "8:45 A FOUL",
+          "8:45 A SUB", "8:45 A SUB", "8:45 H SUB", "8:45 A SUB", "8:45 H SUB", "8:45 H SUB",
+          "8:45 H TIMEOUT", "8:45 H SUB", "8:45 H SCORE 1", "8:26 A MISS", "8:24 H REBOUND",
+          "8:12 H TURNOVER", "8:12 A SUB", "8:12 A TIMEOUT", "8:12 A SUB", "8:12 A SUB",
+          "7:49 A SCORE 2", "7:26 H MISS", "7:24 A REBOUND", "7:03 A SCORE 2", "6:40 H SCORE 3",
+          "6:27 A MISS", "6:26 H REBOUND", "6:03 H TURNOVER", "5:43 A SCORE 2", "5:43 H FOUL",
+          "5:43 A SCORE 1", "5:33 H MISS", "5:31 A REBOUND", "5:18 A MISS", "5:17 H REBOUND",
+          "5:03 H MISS", "5:01 A REBOUND", "4:48 A TURNOVER", "4:48 H SUB", "4:38 H SCORE 2",
+          "4:17 A MISS", "4:14 H REBOUND", "3:53 H MISS", "3:52 A REBOUND", "3:32 H FOUL",
+          "3:32 A SUB", "3:32 H SUB", "3:32 A SUB", "3:32 A SUB", "3:32 A SUB", "3:32 A SUB",
+          "3:32 A SCORE 1", "3:32 A SUB", "3:32 H SUB", "3:32 A SCORE 1", "3:12 H SCORE 2",
+          "2:58 A SCORE 2", "2:35 H SCORE 2", "2:11 A SCORE 2", "2:11 H FOUL", "2:11 A SCORE 1",
+          "1:53 H MISS", "1:50 A REBOUND", "1:27 A TURNOVER", "1:27 A SUB", "1:27 H SUB",
+          "1:27 H SUB", "1:27 A SUB", "1:27 H SUB", "1:27 H SUB", "1:27 H SUB", "1:06 A FOUL",
+          "1:06 H SUB", "1:06 H MISS", "1:06 H SCORE 1", "0:51.9 A SCORE 2", "0:37.9 H SCORE 2",
+          "0:37.9 A TIMEOUT", "0:37.9 A SUB", "0:37.9 H SUB", "0:26.6 A MISS", "0:25.0 H REBOUND",
+          "0:23.7 A FOUL", "0:23.7 H SCORE 1", "0:23.7 A SUB", "0:23.7 H SCORE 1",
+          "0:23.7 A TIMEOUT", "0:23.7 H SUB", "0:17.8 A MISS", "0:16.5 H REBOUND", "0:15.3 A FOUL",
+          "0:15.3 H MISS", "0:15.3 H SCORE 1", "0:15.3 A SUB", "0:9.5 A MISS",
+          "0:0.0 - END_PERIOD", "0:0.0 - FINAL"
+        ]
+      }
+    },
+    {
+      "id": "syn-2",
+      "tip_utc": "2025-07-15T23:30:00Z",
+      "home": "syn-l",
+      "away": "syn-s",
+      "home_periods": [22, 21, 15, 16, 10],
+      "away_periods": [17, 16, 20, 21, 7],
+      "plays": {
+        "1": [
+          "10:00 A OTHER", "9:38 A MISS", "9:37 H REBOUND", "9:24 H SCORE 2", "9:07 A MISS",
+          "9:06 H REBOUND", "8:52 H SCORE 3", "8:37 A SCORE 2", "8:22 H SCORE 2", "8:22 A FOUL",
+          "8:22 H SUB", "8:22 H SCORE 1", "8:06 H FOUL", "8:06 A SUB", "8:06 A SCORE 1",
+          "8:06 A SCORE 1", "7:45 H MISS", "7:43 H REBOUND", "7:22 H SCORE 3", "7:01 A SCORE 3",
+          "6:41 H TURNOVER", "6:28 A MISS", "6:27 A REBOUND", "6:05 A SCORE 2", "5:50 H MISS",
+          "5:49 H REBOUND", "5:29 H SCORE 2", "5:19 A MISS", "5:18 H REBOUND", "4:59 H SCORE 2",
+          "4:45 A SCORE 2", "4:45 H FOUL", "4:45 A SCORE 1", "4:35 H TURNOVER", "4:35 H SUB",
+          "4:35 H TIMEOUT", "4:23 A MISS", "4:20 A REBOUND", "4:08 A TURNOVER", "3:51 H TURNOVER",
+          "3:51 A SUB", "3:51 A SUB", "3:32 A TURNOVER", "3:11 H SCORE 2", "2:55 A SCORE 2",
+          "2:32 H MISS", "2:30 H REBOUND", "2:08 A FOUL", "2:08 H SCORE 1", "2:08 H SCORE 1",
+          "1:56 H FOUL", "1:56 H SUB", "1:56 H SUB", "1:56 A SUB", "1:56 A SUB", "1:56 H SUB",
+          "1:56 A SCORE 1", "1:56 A SUB", "1:56 A SUB", "1:56 A SUB", "1:56 H SUB", "1:56 A SUB",
+          "1:56 H SUB", "1:56 A MISS", "1:54 H REBOUND", "1:33 H MISS", "1:30 H REBOUND",
+          "1:11 H SCORE 2", "0:57.4 H FOUL", "0:57.4 A SUB", "0:57.4 H SUB", "0:57.4 H TIMEOUT",
+          "0:57.4 H SUB", "0:57.4 A SCORE 1", "0:57.4 A SCORE 1", "0:45.6 H MISS",
+          "0:42.6 H REBOUND", "0:22.5 A FOUL", "0:22.5 A SUB", "0:22.5 A SUB", "0:22.5 A SUB",
+          "0:22.5 A SUB", "0:22.5 H SCORE 1", "0:22.5 H SUB", "0:22.5 A SUB", "0:22.5 H MISS",
+          "0:20.5 A REBOUND", "0:4.7 A MISS", "0:2.7 A REBOUND", "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "9:43 A MISS", "9:40 A REBOUND", "9:25 A SCORE 2", "9:03 H SCORE 2", "8:42 A MISS",
+          "8:40 H REBOUND", "8:30 H SCORE 2", "8:14 A SCORE 2", "8:00 H MISS", "7:58 A REBOUND",
+          "7:34 A SCORE 2", "7:10 H TURNOVER", "7:10 H SUB", "6:51 A MISS", "6:50 H REBOUND",
+          "6:38 H SCORE 2", "6:24 A SCORE 2", "6:11 H MISS", "6:08 A REBOUND", "5:58 A SCORE 3",
+          "5:48 H SCORE 2", "5:36 A TURNOVER", "5:36 A SUB", "5:26 H MISS", "5:25 A REBOUND",
+          "5:15 A MISS", "5:12 H REBOUND", "4:58 A FOUL", "4:58 H SUB", "4:58 A SUB", "4:58 H SUB",
+          "4:58 H SCORE 1", "4:58 H SCORE 1", "4:39 H FOUL", "4:39 H SUB", "4:39 A SUB",
+          "4:39 A SUB", "4:39 H SUB", "4:39 A SUB", "4:39 A SCORE 1", "4:39 H SUB", "4:39 H SUB",
+          "4:39 H SUB", "4:39 A SUB", "4:39 A SCORE 1", "4:20 H SCORE 3", "3:59 A TURNOVER",
+          "3:59 H SUB", "3:45 H SCORE 3", "3:25 A SCORE 2", "3:25 H FOUL", "3:25 H SUB",
+          "3:25 A SUB", "3:25 H SUB", "3:25 A SUB", "3:25 A SUB", "3:25 H SUB", "3:25 H SUB",
+          "3:25 A SUB", "3:25 H SUB", "3:25 H SUB", "3:25 A SUB", "3:25 H TIMEOUT", "3:25 A SUB",
+          "3:25 A SCORE 1", "3:10 H MISS", "3:07 H REBOUND", "2:49 A FOUL", "2:49 H SUB",
+          "2:49 A SUB", "2:49 A SUB", "2:49 A SUB", "2:49 H SUB", "2:49 A SUB", "2:49 H SUB",
+          "2:49 H SCORE 1", "2:49 H MISS", "2:47 A REBOUND", "2:27 A MISS", "2:25 A REBOUND",
+          "2:13 A MISS", "2:11 H REBOUND", "2:01 H MISS", "2:00 A REBOUND", "1:41 A MISS",
+          "1:40 H REBOUND", "1:16 H MISS", "1:15 A REBOUND", "0:59.4 A TURNOVER", "0:59.4 A SUB",
+          "0:59.4 H SUB", "0:59.4 A SUB", "0:59.4 A TIMEOUT", "0:41.3 H SCORE 2", "0:29.2 A MISS",
+          "0:26.2 H REBOUND", "0:8.2 H SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "9:47 H SCORE 2", "9:33 A MISS", "9:30 A REBOUND", "9:06 A MISS", "9:04 A REBOUND",
+          "8:51 A SCORE 3", "8:41 H MISS", "8:38 A REBOUND", "8:20 A MISS", "8:19 A REBOUND",
+          "8:04 A MISS", "8:03 H REBOUND", "7:45 A FOUL", "7:45 H SUB", "7:45 A SUB", "7:45 H SUB",
+          "7:45 H SUB", "7:45 H SUB", "7:45 H SUB", "7:45 A SUB", "7:45 A SUB", "7:45 H SUB",
+          "7:45 A SUB", "7:45 H SUB", "7:45 A SUB", "7:45 H MISS", "7:45 H SUB", "7:45 H SCORE 1",
+          "7:31 A MISS", "7:28 A REBOUND", "7:06 A SCORE 2", "6:45 H MISS", "6:44 A REBOUND",
+          "6:25 A TURNOVER", "6:25 H TIMEOUT", "6:25 H SUB", "6:25 A SUB", "6:11 H SCORE 2",
+          "5:58 A SCORE 2", "5:58 H FOUL", "5:58 H SUB", "5:58 H SUB", "5:58 A SUB",
+          "5:58 A SCORE 1", "5:45 H TURNOVER", "5:45 H SUB", "5:29 A SCORE 2", "5:09 H TURNOVER",
+          "4:49 H FOUL", "4:49 A SUB", "4:49 A SUB", "4:49 H SUB", "4:49 H SUB", "4:49 A SUB",
+          "4:49 A SCORE 1", "4:49 A SCORE 1", "4:32 H SCORE 3", "4:14 A SCORE 2", "3:57 H MISS",
+          "3:56 A REBOUND", "3:42 A MISS", "3:40 A REBOUND", "3:18 A MISS", "3:15 H REBOUND",
+          "3:03 H SCORE 3", "2:41 A MISS", "2:38 H REBOUND", "2:25 H TURNOVER", "2:25 H TIMEOUT",
+          "2:10 H FOUL", "2:10 A SUB", "2:10 A SUB", "2:10 A SUB", "2:10 A SUB", "2:10 A SCORE 1",
+          "2:10 H SUB", "2:10 A MISS", "2:09 H REBOUND", "1:56 A FOUL", "1:56 A SUB", "1:56 H SUB",
+          "1:56 H SCORE 1", "1:56 A SUB", "1:56 H SUB", "1:56 A SUB", "1:56 H SUB", "1:56 H SUB",
+          "1:56 H SUB", "1:56 A SUB", "1:56 H SCORE 1", "1:46 A SCORE 2", "1:25 H MISS",
+          "1:24 A REBOUND", "1:09 A SCORE 3", "0:48.8 H SCORE 2", "0:32.6 A MISS",
+          "0:30.6 H REBOUND", "0:16.7 H MISS", "0:14.7 A REBOUND", "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "9:37 H MISS", "9:34 A REBOUND", "9:19 A SCORE 2", "9:19 H FOUL", "9:19 A SCORE 1",
+          "8:56 H TURNOVER", "8:56 A SUB", "8:56 A SUB", "8:56 A SUB", "8:44 A SCORE 3",
+          "8:32 A FOUL", "8:32 H SUB", "8:32 H SUB", "8:32 A SUB", "8:32 A SUB", "8:32 H SUB",
+          "8:32 H SUB", "8:32 H SCORE 1", "8:32 A SUB", "8:32 H SUB", "8:32 A SUB", "8:32 H MISS",
+          "8:31 A REBOUND", "8:17 A SCORE 3", "8:05 H SCORE 3", "7:50 A MISS", "7:47 H REBOUND",
+          "7:37 H TURNOVER", "7:37 A SUB", "7:37 H SUB", "7:37 H SUB", "7:13 A SCORE 2",
+          "7:00 H SCORE 3", "6:40 A TURNOVER", "6:40 H SUB", "6:40 A SUB", "6:40 A SUB",
+          "6:18 A FOUL", "6:18 H SUB", "6:18 H SUB", "6:18 H SCORE 1", "6:18 A SUB", "6:18 H SUB",
+          "6:18 H MISS", "6:17 H REBOUND", "5:58 H MISS", "5:55 A REBOUND", "5:33 A SCORE 2",
+          "5:09 H SCORE 2", "4:51 A MISS", "4:48 H REBOUND", "4:25 H MISS", "4:22 A REBOUND",
+          "4:06 H FOUL", "4:06 A SUB", "4:06 A SCORE 1", "4:06 A MISS", "4:05 H REBOUND",
+          "3:55 H SCORE 2", "3:55 A FOUL", "3:55 A SUB", "3:55 H MISS", "3:54 A REBOUND",
+          "3:31 A SCORE 2", "3:13 H MISS", "3:12 A REBOUND", "2:56 A MISS", "2:54 H REBOUND",
+          "2:44 A FOUL", "2:44 A SUB", "2:44 A SUB", "2:44 H SCORE 1", "2:44 H SCORE 1",
+          "2:21 A SCORE 2", "1:58 A FOUL", "1:58 H SUB", "1:58 H SCORE 1", "1:58 A SUB",
+          "1:58 A SUB", "1:58 H SCORE 1", "1:34 A TURNOVER", "1:34 A SUB", "1:13 H MISS",
+          "1:12 A REBOUND", "0:48.4 A SCORE 2", "0:39.4 H MISS", "0:37.4 A REBOUND",
+          "0:16.6 H FOUL", "0:16.6 H SUB", "0:16.6 A SUB", "0:16.6 A SUB", "0:16.6 H SUB",
+          "0:16.6 H TIMEOUT", "0:16.6 A SUB", "0:16.6 H SUB", "0:16.6 A SUB", "0:16.6 A SUB",
+          "0:16.6 A SUB", "0:16.6 A TIMEOUT", "0:16.6 A SUB", "0:16.6 H SUB", "0:16.6 H SUB",
+          "0:16.6 H SUB", "0:16.6 H SUB", "0:16.6 H SUB", "0:16.6 A SUB", "0:16.6 A SUB",
+          "0:16.6 H SUB", "0:16.6 H SUB", "0:16.6 A SUB", "0:16.6 A MISS", "0:16.6 A SCORE 1",
+          "0:0.0 - END_PERIOD"
+        ],
+        "5": [
+          "4:48 A MISS", "4:46 H REBOUND", "4:22 H SCORE 2", "4:12 A TURNOVER", "4:12 A SUB",
+          "4:12 H SUB", "4:12 A TIMEOUT", "4:12 H SUB", "4:12 H SUB", "4:12 H SUB",
+          "4:12 A TIMEOUT", "3:53 H SCORE 3", "3:30 A SCORE 2", "3:14 H MISS", "3:12 H REBOUND",
+          "2:56 H MISS", "2:55 A REBOUND", "2:35 A SCORE 2", "2:19 H MISS", "2:17 A REBOUND",
+          "1:53 A MISS", "1:51 A REBOUND", "1:28 A SCORE 2", "1:18 A FOUL", "1:18 H SCORE 1",
+          "1:18 H SUB", "1:18 H SUB", "1:18 A SUB", "1:18 H SUB", "1:18 H SUB", "1:18 H SCORE 1",
+          "1:05 A MISS", "1:03 A REBOUND", "0:43.3 A MISS", "0:41.3 A REBOUND", "0:32.1 H FOUL",
+          "0:32.1 A SUB", "0:32.1 A SUB", "0:32.1 A SUB", "0:32.1 H SUB", "0:32.1 A SUB",
+          "0:32.1 A SUB", "0:32.1 A SUB", "0:32.1 A SUB", "0:32.1 A MISS", "0:32.1 A SCORE 1",
+          "0:17.5 H SCORE 3", "0:0.8 A MISS", "0:0.0 - END_PERIOD", "0:0.0 - FINAL"
+        ]
+      }
+    }
+  ],
+  "variants": {
+    "neither": {
+      "home_periods": [2, 2, 3, 5],
+      "away_periods": [3, 0, 3, 3],
+      "plays": {
+        "1": [
+          "10:00 H OTHER", "8:00 H SCORE 2", "5:30 A SCORE 3", "4:00 H MISS", "3:58 A REBOUND",
+          "0:12.0 A MISS", "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "6:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "6:00 H SCORE 3", "3:00 A SCORE 3", "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "9:00 H SCORE 3", "2:00 A SCORE 3", "0:30.0 H SCORE 2", "0:0.0 - END_PERIOD"
+        ]
+      }
+    },
+    "buzzer": {
+      "home_periods": [5, 0, 2, 0],
+      "away_periods": [2, 2, 0, 2],
+      "plays": {
+        "1": [
+          "10:00 A OTHER", "7:00 A SCORE 2", "5:00 H SCORE 2", "0:0.0 H SCORE 3",
+          "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "5:00 A SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "5:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "5:00 A SCORE 2", "0:0.0 - END_PERIOD"
+        ]
+      }
+    },
+    "and-one": {
+      "home_periods": [3, 0, 0, 2],
+      "away_periods": [0, 2, 2, 0],
+      "plays": {
+        "1": [
+          "10:00 H OTHER", "5:00 H SCORE 2", "5:00 A FOUL", "5:00 H SCORE 1", "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "5:00 A SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "5:00 A SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "5:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ]
+      }
+    },
+    "double-ot": {
+      "home_periods": [2, 0, 2, 0, 2, 3],
+      "away_periods": [0, 2, 0, 2, 2, 2],
+      "plays": {
+        "1": [
+          "5:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "5:00 A SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "5:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "0:1.0 A SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "5": [
+          "3:00 H SCORE 2", "0:0.4 A SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "6": [
+          "4:00 A SCORE 2", "1:00 H SCORE 3", "0:0.0 - END_PERIOD"
+        ]
+      }
+    },
+    "no-question": {
+      "home_periods": [4, 0, 2, 1],
+      "away_periods": [2, 2, 0, 0],
+      "plays": {
+        "1": [
+          "9:00 H SCORE 2", "7:00 A SCORE 2", "1:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "1:20 A SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "0:50.0 H SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "0:20.0 H SCORE 1", "0:0.0 - END_PERIOD"
+        ]
+      }
+    },
+    "comeback": {
+      "home_periods": [6, 3, 0, 2],
+      "away_periods": [8, 0, 2, 0],
+      "plays": {
+        "1": [
+          "9:30 A SCORE 3", "9:00 A SCORE 3", "8:30 A SCORE 2", "6:00 H SCORE 3", "4:00 H SCORE 3",
+          "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "5:00 H SCORE 3", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "5:00 A SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "5:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ]
+      }
+    },
+    "repeated-row": {
+      "home_periods": [2, 0, 0, 2],
+      "away_periods": [0, 2, 0, 0],
+      "plays": {
+        "1": [
+          "5:00 H SCORE 2 key=k1 order=1", "5:00 H SCORE 2 key=k1 order=1",
+          "0:0.0 - END_PERIOD key=k2 order=2"
+        ],
+        "2": [
+          "5:00 A SCORE 2 key=k3 order=3", "0:0.0 - END_PERIOD key=k4 order=4"
+        ],
+        "3": [
+          "0:0.0 - END_PERIOD key=k5 order=5"
+        ],
+        "4": [
+          "5:00 H SCORE 2 key=k6 order=6", "0:0.0 - END_PERIOD key=k7 order=7"
+        ]
+      }
+    },
+    "no-marker": {
+      "home_periods": [2, 0, 0, 2],
+      "away_periods": [0, 2, 0, 0],
+      "plays": {
+        "1": [
+          "5:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "2": ["5:00 A SCORE 2"],
+        "3": [
+          "4:00 H MISS", "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "5:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ]
+      }
+    },
+    "bad-missing-score": {
+      "home_periods": [2, 2, 3, 5],
+      "away_periods": [3, 0, 3, 3],
+      "plays": {
+        "1": [
+          "10:00 H OTHER", "8:00 H SCORE 2", "5:30 A SCORE 3", "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "6:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "6:00 H SCORE 3", "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "9:00 H SCORE 3", "2:00 A SCORE 3", "0:30.0 H SCORE 2", "0:0.0 - END_PERIOD"
+        ]
+      }
+    },
+    "bad-truncated": {
+      "home_periods": [2, 2, 3, 5],
+      "away_periods": [3, 0, 3, 3],
+      "plays": {
+        "1": [
+          "8:00 H SCORE 2", "5:30 A SCORE 3", "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "6:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "6:00 H SCORE 3", "3:00 A SCORE 3", "0:0.0 - END_PERIOD"
+        ],
+        "4": ["9:00 H SCORE 3", "2:00 A SCORE 3"]
+      }
+    },
+    "bad-clock": {
+      "home_periods": [2, 0, 0, 2],
+      "away_periods": [0, 2, 0, 0],
+      "plays": {
+        "1": [
+          "5:00 H SCORE 2", "6:00 A MISS", "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "5:00 A SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "5:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ]
+      }
+    },
+    "bad-order": {
+      "home_periods": [2, 1, 0, 2],
+      "away_periods": [0, 1, 0, 0],
+      "plays": {
+        "1": [
+          "5:00 H SCORE 2 alt=1", "0:0.0 - END_PERIOD alt=2"
+        ],
+        "2": [
+          "3:00 A SCORE 1 alt=4", "3:00 H SCORE 1 alt=3", "0:0.0 - END_PERIOD alt=5"
+        ],
+        "3": [
+          "0:0.0 - END_PERIOD alt=6"
+        ],
+        "4": [
+          "5:00 H SCORE 2 alt=7", "0:0.0 - END_PERIOD alt=8"
+        ]
+      }
+    },
+    "bad-duplicate": {
+      "home_periods": [2, 0, 0, 2],
+      "away_periods": [0, 2, 0, 0],
+      "plays": {
+        "1": [
+          "5:00 H SCORE 2 key=k1", "4:00 A MISS key=k1", "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "5:00 A SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "5:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ]
+      }
+    },
+    "bad-level-final": {
+      "home_periods": [2, 0, 0, 0],
+      "away_periods": [0, 2, 0, 0],
+      "plays": {
+        "1": [
+          "5:00 H SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "2": [
+          "5:00 A SCORE 2", "0:0.0 - END_PERIOD"
+        ],
+        "3": [
+          "0:0.0 - END_PERIOD"
+        ],
+        "4": [
+          "5:00 H MISS", "0:0.0 - END_PERIOD"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+[project]
+name = "gameday"
+version = "1.0.0"
+description = "An independent women's basketball replay with contextual picks, automatic settlement and traceable recaps."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas==3.1.2",
+    "plotly==7.2.0",
+    "pyarrow==26.0.1",
+    "pydantic==2.14.4",
+    "streamlit==1.69.0",
+    "tzdata==2026.6",
+]
+
+[project.optional-dependencies]
+api = [
+    "fastapi==0.168.4",
+    "uvicorn==0.58.0",
+]
+ml = [
+    "numpy==2.5.5",
+    "scikit-learn==1.10.0",
+    "scipy==1.18.1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2==2.18.1",
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+]
+# What the API container installs. Exported with hashes to deploy/api-requirements.txt.
+api-runtime = [
+    "fastapi==0.168.4",
+    "pydantic==2.14.4",
+    "tzdata==2026.6",
+    "uvicorn==0.58.0",
+]
+
+[tool.uv]
+# The repository is an application checkout, not an installable distribution.
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["data/private"]
+
+[tool.ruff.lint]
+# Scores use an en dash (78–74) and labels a middle dot, as in the interface.
+allowed-confusables = ["–", "·", "’"]
+select = [
+    "B",   # bugbear
+    "C4",  # comprehensions
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # import order
+    "N",   # naming
+    "PT",  # pytest style
+    "PTH", # pathlib
+    "RET", # returns
+    "RUF", # ruff-specific
+    "S",   # bandit security checks
+    "SIM", # simplification
+    "UP",  # pyupgrade
+    "W",   # pycodestyle warnings
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "S101", # assert is the pytest idiom
+    "S105", # fixture strings are not secrets
+    "S106",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+xfail_strict = true
+filterwarnings = ["error"]
+markers = [
+    "historical: needs private, verified historical inputs; missing inputs are reported as BLOCKED",
+    "ml: needs the optional ml extra and approved multi-season data",
+    "leakage: temporal-boundary and future-mutation checks",
+]

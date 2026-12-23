@@ -1,0 +1,117 @@
+{
+  "notice": "Expected results for the fictional games. The small streams were worked out by hand; the two long games were calculated separately from the project code. Never regenerate this file with gameday.",
+  "games": {
+    "syn-1": {
+      "events": 410,
+      "final": [78, 74],
+      "periods": [[20, 18], [19, 20], [21, 17], [18, 19]],
+      "changes": 7,
+      "ties": 7,
+      "longest_run": ["H", 8, 214, 226],
+      "win": {"answer": "H", "settled": 410, "evidence": [409, 410]},
+      "next": {"opened": 18, "reason": "LEAD_CHANGE", "answer": "A", "settled": 21, "code": "FIRST_SCORE", "evidence": [18, 21]},
+      "highlights": [18, 226, 390]
+    },
+    "syn-2": {
+      "events": 451,
+      "final": [84, 81],
+      "periods": [[22, 17], [21, 16], [15, 20], [16, 21], [10, 7]],
+      "changes": 4,
+      "ties": 7,
+      "longest_run": ["H", 7, 166, 189],
+      "win": {"answer": "H", "settled": 451, "evidence": [450, 451]},
+      "next": {"opened": 27, "reason": "SCORING_UPDATE", "answer": "H", "settled": 30, "code": "FIRST_SCORE", "evidence": [27, 30]},
+      "highlights": [298, 321, 424]
+    }
+  },
+  "variants": {
+    "var-neither": {
+      "events": 17,
+      "final": [12, 9],
+      "periods": [[2, 3], [2, 0], [3, 3], [5, 3]],
+      "changes": 2,
+      "ties": 0,
+      "longest_run": ["H", 5, 8, 10],
+      "win": {"answer": "H", "settled": 17, "evidence": [16, 17]},
+      "next": {"opened": 3, "reason": "LEAD_CHANGE", "answer": "N", "settled": 7, "code": "PERIOD_EMPTY", "evidence": [3, 7]}
+    },
+    "var-buzzer": {
+      "events": 12,
+      "final": [7, 6],
+      "periods": [[5, 2], [0, 2], [2, 0], [0, 2]],
+      "changes": 1,
+      "ties": 1,
+      "longest_run": ["H", 5, 3, 4],
+      "win": {"answer": "H", "settled": 12, "evidence": [11, 12]},
+      "next": {"opened": 3, "reason": "SCORING_UPDATE", "answer": "H", "settled": 4, "code": "FIRST_SCORE", "evidence": [3, 4]}
+    },
+    "var-and-one": {
+      "events": 12,
+      "final": [5, 4],
+      "periods": [[3, 0], [0, 2], [0, 2], [2, 0]],
+      "changes": 2,
+      "ties": 0,
+      "longest_run": ["A", 4, 6, 8],
+      "win": {"answer": "H", "settled": 12, "evidence": [11, 12]},
+      "next": {"opened": 2, "reason": "SCORING_UPDATE", "answer": "H", "settled": 4, "code": "FIRST_SCORE", "evidence": [2, 4]}
+    },
+    "var-double-ot": {
+      "events": 15,
+      "final": [9, 8],
+      "periods": [[2, 0], [0, 2], [2, 0], [0, 2], [2, 2], [3, 2]],
+      "changes": 2,
+      "ties": 3,
+      "longest_run": ["A", 4, 10, 12],
+      "win": {"answer": "H", "settled": 15, "evidence": [14, 15]},
+      "next": {"opened": 1, "reason": "SCORING_UPDATE", "answer": "N", "settled": 2, "code": "PERIOD_EMPTY", "evidence": [1, 2]}
+    },
+    "var-no-question": {
+      "events": 11,
+      "final": [7, 4],
+      "periods": [[4, 2], [0, 2], [2, 0], [1, 0]],
+      "changes": 0,
+      "ties": 2,
+      "longest_run": ["H", 3, 7, 9],
+      "win": {"answer": "H", "settled": 11, "evidence": [10, 11]},
+      "next": null
+    },
+    "var-comeback": {
+      "events": 13,
+      "final": [11, 10],
+      "periods": [[6, 8], [3, 0], [0, 2], [2, 0]],
+      "changes": 3,
+      "ties": 0,
+      "longest_run": ["H", 9, 4, 7],
+      "win": {"answer": "H", "settled": 13, "evidence": [12, 13]},
+      "next": {"opened": 2, "reason": "RUN", "answer": "A", "settled": 3, "code": "FIRST_SCORE", "evidence": [2, 3]}
+    },
+    "var-repeated-row": {
+      "events": 8,
+      "final": [4, 2],
+      "periods": [[2, 0], [0, 2], [0, 0], [2, 0]],
+      "changes": 0,
+      "ties": 1,
+      "longest_run": ["H", 2, 1, 1],
+      "win": {"answer": "H", "settled": 8, "evidence": [7, 8]},
+      "next": {"opened": 1, "reason": "SCORING_UPDATE", "answer": "N", "settled": 2, "code": "PERIOD_EMPTY", "evidence": [1, 2]}
+    },
+    "var-no-marker": {
+      "events": 9,
+      "final": [4, 2],
+      "periods": [[2, 0], [0, 2], [0, 0], [2, 0]],
+      "changes": 0,
+      "ties": 1,
+      "longest_run": ["H", 2, 1, 1],
+      "win": {"answer": "H", "settled": 9, "evidence": [8, 9]},
+      "next": {"opened": 1, "reason": "SCORING_UPDATE", "answer": "N", "settled": 2, "code": "PERIOD_EMPTY", "evidence": [1, 2]}
+    }
+  },
+  "rejected": {
+    "var-bad-missing-score": ["PERIOD_TOTAL", "FINAL_TOTAL"],
+    "var-bad-truncated": ["PERIOD_TOTAL", "FINAL_TOTAL", "MISSING_PERIOD_END"],
+    "var-bad-clock": ["CLOCK_REVERSAL"],
+    "var-bad-order": ["ORDER_AMBIGUOUS"],
+    "var-bad-duplicate": ["CONFLICTING_DUPLICATE", "ORDER_GAP"],
+    "var-bad-level-final": ["REFERENCE_INCONSISTENT", "TIE_RULE"]
+  }
+}

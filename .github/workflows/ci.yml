@@ -1,0 +1,85 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Read-only token. The workflow needs no secrets and never sees private data. Historical tests
+# are deselected, because their inputs are never in Git.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: lint and test (fictional data)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      UV_PYTHON_DOWNLOADS: automatic
+    steps:
+      # Actions are pinned to reviewed commit SHAs; the comment names the tag.
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+
+      - name: Install Python from .python-version
+        run: uv python install
+
+      - name: Install the locked environment
+        run: uv sync --frozen --all-extras
+
+      - name: Check installed dependencies
+        run: uv pip check
+
+      - name: Lint
+        run: uv run --frozen --all-extras ruff check .
+
+      - name: Check formatting
+        run: uv run --frozen --all-extras ruff format --check .
+
+      - name: Test
+        run: uv run --frozen --all-extras python -m pytest -q -m "not historical"
+
+      - name: Check everything that is published
+        run: uv run --frozen --all-extras python -m gameday.cli verify-release
+
+      - name: Check that the container requirements are current
+        run: |
+          uv export --frozen --only-group api-runtime --no-emit-project -o deploy/api-requirements.txt > /dev/null
+          git diff --exit-code deploy/api-requirements.txt
+
+  image:
+    name: build and probe the API image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: docker build -t gameday-api .
+
+      - name: Start without a writable disk and ask for its health
+        run: |
+          docker run -d --name api --read-only -p 8000:8000 gameday-api
+          for attempt in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8000/v1/health && exit 0
+            sleep 1
+          done
+          docker logs api
+          exit 1

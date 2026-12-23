@@ -1,0 +1,1545 @@
+{
+  "components": {
+    "schemas": {
+      "ErrorBody": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorCode": {
+        "enum": [
+          "INVALID_REQUEST",
+          "CURSOR_OUT_OF_RANGE",
+          "GAME_NOT_FOUND",
+          "NOT_FOUND",
+          "METHOD_NOT_ALLOWED",
+          "SNAPSHOT_CHANGED",
+          "REPORT_LOCKED",
+          "RATE_LIMITED",
+          "UNAVAILABLE",
+          "INTERNAL"
+        ],
+        "title": "ErrorCode",
+        "type": "string"
+      },
+      "ErrorDocument": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorDocument",
+        "type": "object"
+      },
+      "EventItem": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/Kind"
+          },
+          "left_ms": {
+            "minimum": 0.0,
+            "title": "Left Ms",
+            "type": "integer"
+          },
+          "period": {
+            "minimum": 0.0,
+            "title": "Period",
+            "type": "integer"
+          },
+          "points": {
+            "minimum": 0.0,
+            "title": "Points",
+            "type": "integer"
+          },
+          "seq": {
+            "minimum": 0.0,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "side": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Side"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "seq",
+          "period",
+          "left_ms",
+          "kind",
+          "side",
+          "points"
+        ],
+        "title": "EventItem",
+        "type": "object"
+      },
+      "EventsDocument": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "minimum": 0.0,
+            "title": "Cursor",
+            "type": "integer"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EventItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_after": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next After"
+          },
+          "snapshot": {
+            "title": "Snapshot",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshot",
+          "game_id",
+          "cursor",
+          "items",
+          "next_after"
+        ],
+        "title": "EventsDocument",
+        "type": "object"
+      },
+      "FormItem": {
+        "additionalProperties": false,
+        "description": "Recent games before the cutoff. Averages are null below three games.",
+        "properties": {
+          "allowed": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowed"
+          },
+          "n": {
+            "minimum": 0.0,
+            "title": "N",
+            "type": "integer"
+          },
+          "ppg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ppg"
+          },
+          "wins": {
+            "minimum": 0.0,
+            "title": "Wins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "n",
+          "wins",
+          "ppg",
+          "allowed"
+        ],
+        "title": "FormItem",
+        "type": "object"
+      },
+      "GameItem": {
+        "additionalProperties": false,
+        "properties": {
+          "away": {
+            "title": "Away",
+            "type": "string"
+          },
+          "home": {
+            "title": "Home",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "league": {
+            "title": "League",
+            "type": "string"
+          },
+          "season": {
+            "title": "Season",
+            "type": "integer"
+          },
+          "tip_utc": {
+            "title": "Tip Utc",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "league",
+          "season",
+          "tip_utc",
+          "home",
+          "away"
+        ],
+        "title": "GameItem",
+        "type": "object"
+      },
+      "GamesDocument": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GameItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          },
+          "snapshot": {
+            "title": "Snapshot",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshot",
+          "items",
+          "next_offset"
+        ],
+        "title": "GamesDocument",
+        "type": "object"
+      },
+      "HealthDocument": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "synthetic",
+              "historical"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "rules": {
+            "title": "Rules",
+            "type": "string"
+          },
+          "snapshot": {
+            "title": "Snapshot",
+            "type": "string"
+          },
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "snapshot",
+          "rules",
+          "mode"
+        ],
+        "title": "HealthDocument",
+        "type": "object"
+      },
+      "Kind": {
+        "enum": [
+          "SCORE",
+          "MISS",
+          "REBOUND",
+          "TURNOVER",
+          "FOUL",
+          "SUB",
+          "TIMEOUT",
+          "OTHER",
+          "END_PERIOD",
+          "FINAL"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "Phase": {
+        "enum": [
+          "PRE",
+          "GAME",
+          "FINAL",
+          "INVALID"
+        ],
+        "title": "Phase",
+        "type": "string"
+      },
+      "PickItem": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "left_ms": {
+            "minimum": 0.0,
+            "title": "Left Ms",
+            "type": "integer"
+          },
+          "locked": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locked"
+          },
+          "opened": {
+            "minimum": 0.0,
+            "title": "Opened",
+            "type": "integer"
+          },
+          "options": {
+            "items": {
+              "enum": [
+                "H",
+                "A",
+                "N"
+              ],
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "H",
+                  "A",
+                  "N"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "period": {
+            "minimum": 0.0,
+            "title": "Period",
+            "type": "integer"
+          },
+          "question": {
+            "title": "Question",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReasonCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "settled": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settled"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PickStatus"
+          },
+          "trigger": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Trigger",
+            "type": "array"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PickType"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "question",
+          "options",
+          "opened",
+          "period",
+          "left_ms",
+          "trigger",
+          "locked",
+          "status",
+          "settled",
+          "outcome",
+          "reason",
+          "evidence"
+        ],
+        "title": "PickItem",
+        "type": "object"
+      },
+      "PickStatus": {
+        "enum": [
+          "OPEN",
+          "LOCKED",
+          "SETTLED",
+          "VOID"
+        ],
+        "title": "PickStatus",
+        "type": "string"
+      },
+      "PickType": {
+        "enum": [
+          "WIN",
+          "NEXT"
+        ],
+        "title": "PickType",
+        "type": "string"
+      },
+      "PicksDocument": {
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "minimum": 0.0,
+            "title": "Cursor",
+            "type": "integer"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PickItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "snapshot": {
+            "title": "Snapshot",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshot",
+          "game_id",
+          "cursor",
+          "items"
+        ],
+        "title": "PicksDocument",
+        "type": "object"
+      },
+      "PreviewDocument": {
+        "additionalProperties": false,
+        "properties": {
+          "away": {
+            "$ref": "#/components/schemas/FormItem"
+          },
+          "cutoff_utc": {
+            "title": "Cutoff Utc",
+            "type": "string"
+          },
+          "facts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Facts",
+            "type": "array"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "string"
+          },
+          "home": {
+            "$ref": "#/components/schemas/FormItem"
+          },
+          "meetings": {
+            "minimum": 0.0,
+            "title": "Meetings",
+            "type": "integer"
+          },
+          "snapshot": {
+            "title": "Snapshot",
+            "type": "string"
+          },
+          "story": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Story"
+          }
+        },
+        "required": [
+          "snapshot",
+          "game_id",
+          "cutoff_utc",
+          "home",
+          "away",
+          "meetings",
+          "story",
+          "facts"
+        ],
+        "title": "PreviewDocument",
+        "type": "object"
+      },
+      "ReasonCode": {
+        "description": "Why a pick settled or was voided.",
+        "enum": [
+          "FIRST_SCORE",
+          "PERIOD_EMPTY",
+          "FINAL_WINNER",
+          "INCOMPLETE",
+          "AMBIGUOUS",
+          "CORRECTED"
+        ],
+        "title": "ReasonCode",
+        "type": "string"
+      },
+      "ReportDocument": {
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "minimum": 0.0,
+            "title": "A",
+            "type": "integer"
+          },
+          "changes": {
+            "minimum": 0.0,
+            "title": "Changes",
+            "type": "integer"
+          },
+          "cursor": {
+            "minimum": 0.0,
+            "title": "Cursor",
+            "type": "integer"
+          },
+          "facts": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Facts",
+            "type": "array"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "string"
+          },
+          "h": {
+            "minimum": 0.0,
+            "title": "H",
+            "type": "integer"
+          },
+          "highlights": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Highlights",
+            "type": "array"
+          },
+          "longest_run": {
+            "$ref": "#/components/schemas/RunItem"
+          },
+          "periods": {
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "title": "Periods",
+            "type": "array"
+          },
+          "recap": {
+            "title": "Recap",
+            "type": "string"
+          },
+          "snapshot": {
+            "title": "Snapshot",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshot",
+          "game_id",
+          "cursor",
+          "h",
+          "a",
+          "periods",
+          "changes",
+          "longest_run",
+          "highlights",
+          "recap",
+          "facts"
+        ],
+        "title": "ReportDocument",
+        "type": "object"
+      },
+      "RunItem": {
+        "additionalProperties": false,
+        "properties": {
+          "from_seq": {
+            "minimum": 0.0,
+            "title": "From Seq",
+            "type": "integer"
+          },
+          "points": {
+            "minimum": 0.0,
+            "title": "Points",
+            "type": "integer"
+          },
+          "side": {
+            "$ref": "#/components/schemas/Side"
+          },
+          "to_seq": {
+            "minimum": 0.0,
+            "title": "To Seq",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "side",
+          "points",
+          "from_seq",
+          "to_seq"
+        ],
+        "title": "RunItem",
+        "type": "object"
+      },
+      "Side": {
+        "description": "Home or away. Codes are stable; team names are added only for display.",
+        "enum": [
+          "H",
+          "A"
+        ],
+        "title": "Side",
+        "type": "string"
+      },
+      "SignalItem": {
+        "additionalProperties": false,
+        "properties": {
+          "delta120": {
+            "description": "Home minus away points in the last 120 seconds.",
+            "title": "Delta120",
+            "type": "integer"
+          },
+          "evidence": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "excitement": {
+            "description": "Editorial weighting, 0 to 100.",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Excitement",
+            "type": "integer"
+          },
+          "lead_changed": {
+            "title": "Lead Changed",
+            "type": "boolean"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "run": {
+            "description": "Unanswered points, positive for home.",
+            "title": "Run",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "delta120",
+          "run",
+          "lead_changed",
+          "excitement",
+          "reason",
+          "evidence"
+        ],
+        "title": "SignalItem",
+        "type": "object"
+      },
+      "StateDocument": {
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "minimum": 0.0,
+            "title": "A",
+            "type": "integer"
+          },
+          "cursor": {
+            "minimum": 0.0,
+            "title": "Cursor",
+            "type": "integer"
+          },
+          "game_id": {
+            "title": "Game Id",
+            "type": "string"
+          },
+          "h": {
+            "minimum": 0.0,
+            "title": "H",
+            "type": "integer"
+          },
+          "left_ms": {
+            "minimum": 0.0,
+            "title": "Left Ms",
+            "type": "integer"
+          },
+          "period": {
+            "minimum": 0.0,
+            "title": "Period",
+            "type": "integer"
+          },
+          "phase": {
+            "$ref": "#/components/schemas/Phase"
+          },
+          "signal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SignalItem"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "snapshot": {
+            "title": "Snapshot",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshot",
+          "game_id",
+          "cursor",
+          "period",
+          "left_ms",
+          "h",
+          "a",
+          "phase",
+          "signal"
+        ],
+        "title": "StateDocument",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "\nReproduce any moment of a recorded game. Every answer depends only on the snapshot `v` and the\ncursor `at`, the number of events revealed so far.\n\nThe API stores nothing about its callers. Clients keep their own cursor and answers. A historical\nresult can be looked up, so this is a demonstration and not a contest.\n",
+    "title": "GameDay replay API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/games": {
+      "get": {
+        "operationId": "games_v1_games_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "ge": 0,
+              "le": 100000,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "ge": 1,
+              "le": 25,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GamesDocument"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The request is not valid."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "Too many requests. Wait for the Retry-After seconds."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The replay data is unavailable."
+          }
+        },
+        "summary": "List approved games, most evenly matched first",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/v1/games/{g}/events": {
+      "get": {
+        "operationId": "events_v1_games__g__events_get",
+        "parameters": [
+          {
+            "description": "A game id from /v1/games.",
+            "in": "path",
+            "name": "g",
+            "required": true,
+            "schema": {
+              "description": "A game id from /v1/games.",
+              "examples": [
+                "syn-1"
+              ],
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "title": "G",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The active snapshot, as named by /v1/health and /v1/games.",
+            "in": "query",
+            "name": "v",
+            "required": true,
+            "schema": {
+              "description": "The active snapshot, as named by /v1/health and /v1/games.",
+              "examples": [
+                "demo1"
+              ],
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "title": "V",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Inclusive cursor: how many events have been revealed. 0 is before tip.",
+            "in": "query",
+            "name": "at",
+            "required": true,
+            "schema": {
+              "description": "Inclusive cursor: how many events have been revealed. 0 is before tip.",
+              "examples": [
+                18
+              ],
+              "ge": 0,
+              "le": 1500,
+              "title": "At",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return events after this one, up to `at`.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "description": "Return events after this one, up to `at`.",
+              "ge": 0,
+              "le": 1500,
+              "title": "After",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "ge": 1,
+              "le": 100,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventsDocument"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The game is not in this catalog."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The snapshot changed, or the report is still locked."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The request is not valid."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "Too many requests. Wait for the Retry-After seconds."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The replay data is unavailable."
+          }
+        },
+        "summary": "Page through events up to a cursor",
+        "tags": [
+          "replay"
+        ]
+      }
+    },
+    "/v1/games/{g}/picks": {
+      "get": {
+        "operationId": "picks_v1_games__g__picks_get",
+        "parameters": [
+          {
+            "description": "A game id from /v1/games.",
+            "in": "path",
+            "name": "g",
+            "required": true,
+            "schema": {
+              "description": "A game id from /v1/games.",
+              "examples": [
+                "syn-1"
+              ],
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "title": "G",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The active snapshot, as named by /v1/health and /v1/games.",
+            "in": "query",
+            "name": "v",
+            "required": true,
+            "schema": {
+              "description": "The active snapshot, as named by /v1/health and /v1/games.",
+              "examples": [
+                "demo1"
+              ],
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "title": "V",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Inclusive cursor: how many events have been revealed. 0 is before tip.",
+            "in": "query",
+            "name": "at",
+            "required": true,
+            "schema": {
+              "description": "Inclusive cursor: how many events have been revealed. 0 is before tip.",
+              "examples": [
+                18
+              ],
+              "ge": 0,
+              "le": 1500,
+              "title": "At",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PicksDocument"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The game is not in this catalog."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The snapshot changed, or the report is still locked."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The request is not valid."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "Too many requests. Wait for the Retry-After seconds."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The replay data is unavailable."
+          }
+        },
+        "summary": "Read every question so far with its proof",
+        "tags": [
+          "replay"
+        ]
+      }
+    },
+    "/v1/games/{g}/preview": {
+      "get": {
+        "operationId": "preview_v1_games__g__preview_get",
+        "parameters": [
+          {
+            "description": "A game id from /v1/games.",
+            "in": "path",
+            "name": "g",
+            "required": true,
+            "schema": {
+              "description": "A game id from /v1/games.",
+              "examples": [
+                "syn-1"
+              ],
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "title": "G",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The active snapshot, as named by /v1/health and /v1/games.",
+            "in": "query",
+            "name": "v",
+            "required": true,
+            "schema": {
+              "description": "The active snapshot, as named by /v1/health and /v1/games.",
+              "examples": [
+                "demo1"
+              ],
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "title": "V",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewDocument"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The game is not in this catalog."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The snapshot changed, or the report is still locked."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The request is not valid."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "Too many requests. Wait for the Retry-After seconds."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The replay data is unavailable."
+          }
+        },
+        "summary": "Read what was known before tip",
+        "tags": [
+          "replay"
+        ]
+      }
+    },
+    "/v1/games/{g}/report": {
+      "get": {
+        "operationId": "report_v1_games__g__report_get",
+        "parameters": [
+          {
+            "description": "A game id from /v1/games.",
+            "in": "path",
+            "name": "g",
+            "required": true,
+            "schema": {
+              "description": "A game id from /v1/games.",
+              "examples": [
+                "syn-1"
+              ],
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "title": "G",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The active snapshot, as named by /v1/health and /v1/games.",
+            "in": "query",
+            "name": "v",
+            "required": true,
+            "schema": {
+              "description": "The active snapshot, as named by /v1/health and /v1/games.",
+              "examples": [
+                "demo1"
+              ],
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "title": "V",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Inclusive cursor: how many events have been revealed. 0 is before tip.",
+            "in": "query",
+            "name": "at",
+            "required": true,
+            "schema": {
+              "description": "Inclusive cursor: how many events have been revealed. 0 is before tip.",
+              "examples": [
+                18
+              ],
+              "ge": 0,
+              "le": 1500,
+              "title": "At",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportDocument"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The game is not in this catalog."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The snapshot changed, or the report is still locked."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The request is not valid."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "Too many requests. Wait for the Retry-After seconds."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The replay data is unavailable."
+          }
+        },
+        "summary": "Read the recap once the cursor reaches the final",
+        "tags": [
+          "replay"
+        ]
+      }
+    },
+    "/v1/games/{g}/state": {
+      "get": {
+        "operationId": "state_v1_games__g__state_get",
+        "parameters": [
+          {
+            "description": "A game id from /v1/games.",
+            "in": "path",
+            "name": "g",
+            "required": true,
+            "schema": {
+              "description": "A game id from /v1/games.",
+              "examples": [
+                "syn-1"
+              ],
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "title": "G",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The active snapshot, as named by /v1/health and /v1/games.",
+            "in": "query",
+            "name": "v",
+            "required": true,
+            "schema": {
+              "description": "The active snapshot, as named by /v1/health and /v1/games.",
+              "examples": [
+                "demo1"
+              ],
+              "pattern": "^[A-Za-z0-9_-]{1,64}$",
+              "title": "V",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Inclusive cursor: how many events have been revealed. 0 is before tip.",
+            "in": "query",
+            "name": "at",
+            "required": true,
+            "schema": {
+              "description": "Inclusive cursor: how many events have been revealed. 0 is before tip.",
+              "examples": [
+                18
+              ],
+              "ge": 0,
+              "le": 1500,
+              "title": "At",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StateDocument"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The game is not in this catalog."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The snapshot changed, or the report is still locked."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The request is not valid."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "Too many requests. Wait for the Retry-After seconds."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The replay data is unavailable."
+          }
+        },
+        "summary": "Read the score and scoring signal at a cursor",
+        "tags": [
+          "replay"
+        ]
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthDocument"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The request is not valid."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDocument"
+                }
+              }
+            },
+            "description": "The replay data is unavailable."
+          }
+        },
+        "summary": "Check that the active snapshot can be read",
+        "tags": [
+          "catalog"
+        ]
+      }
+    }
+  }
+}

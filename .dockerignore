@@ -1,0 +1,16 @@
+# Only what the API needs enters the build context. Everything else is refused by default, so
+# private data, credentials, models and caches cannot reach an image by accident.
+*
+!api/
+!gameday/
+!data/
+data/*
+!data/demo.sqlite
+!data/demo.json
+!deploy/
+deploy/*
+!deploy/api-requirements.txt
+gameday/ml/
+**/__pycache__/
+**/*.pyc
+**/.DS_Store

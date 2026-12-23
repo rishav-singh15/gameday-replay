@@ -1,0 +1,25 @@
+{
+  "allowed_channels": [
+    "display",
+    "api",
+    "text_export",
+    "screenshots",
+    "video",
+    "redistribution"
+  ],
+  "attribution": "Synthetic example \u00b7 original fictional games \u00b7 no historical result",
+  "db_sha256": "d9f58697dc34f07b49a85e8294568f08dec802f0a9fed7f79d790868bbdb2eb7",
+  "descriptor_v": 1,
+  "expires_on": null,
+  "games": [
+    "syn-1",
+    "syn-2"
+  ],
+  "logical_sha256": "4901059118753301a6a43892e526ec502149768ef2a23df6e2d90dd6964f1f2b",
+  "mode": "synthetic",
+  "provider": "synthetic",
+  "rules_v": "r1",
+  "schema_v": 1,
+  "snapshot": "demo1",
+  "source_sha256": []
+}

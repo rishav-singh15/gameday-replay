@@ -1,0 +1,31 @@
+# Theme and safe client settings. No secrets belong in this file.
+
+[client]
+# Visitors never see a stack trace; details stay in the server log.
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+# The app accepts no uploads.
+maxUploadSize = 1
+
+[theme]
+base = "dark"
+primaryColor = "#52E2BC"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#142238"
+textColor = "#F5F7FA"
+borderColor = "#34455D"
+linkColor = "#52E2BC"
+redColor = "#FF9B9B"
+font = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+headingFont = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+codeFont = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+baseFontSize = 16
+headingFontSizes = ["28px", "20px", "18px", "16px", "16px", "14px"]
+headingFontWeights = [700, 650, 650, 600, 600, 600]
+baseRadius = "12px"
+buttonRadius = "10px"
